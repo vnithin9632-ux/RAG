@@ -1,0 +1,31 @@
+Project 1: RAG System
+
+Pick a real corpus, not toy docs. Use something with actual structure and volume — your university's course PDFs, a set of research papers (arXiv API), or public company 10-K filings. 50-200 documents is enough to make retrieval choices matter.
+
+Build order:
+
+Ingestion + chunking — Start with fixed-size chunking (500 tokens, 50 overlap) as baseline. Then implement semantic chunking (split on topic shifts using embedding similarity) as a comparison. This comparison is your differentiator — most student RAG projects never touch this.
+Embedding + vector store — Use sentence-transformers (e.g. bge-base-en) + Chroma or FAISS (both free, local, no API cost).
+Hybrid retrieval — Add BM25 (keyword) alongside dense vector search, combine with reciprocal rank fusion. This alone puts you ahead of 90% of student RAG projects, which only do vector search.
+Generation — Wire retrieved chunks into a prompt for a small open model (Llama 3.1 8B via Groq's free tier, or OpenAI API if you have credits) or a local model via Ollama if you want zero API cost.
+Evaluation — do not skip this. Build a set of ~30-50 question/answer pairs from your corpus. Measure:
+Retrieval: precision@k, recall@k (did the right chunk get retrieved?)
+Generation: use RAGAS library for faithfulness/answer relevance, or just LLM-as-judge scoring
+Compare fixed-chunking vs semantic-chunking, vector-only vs hybrid — table of results
+Deploy — FastAPI backend + simple Streamlit/React frontend.
+
+Resume bullet you're building toward: "Built hybrid RAG system over [X] documents; improved retrieval recall@5 by N% using semantic chunking + BM25 fusion vs baseline dense retrieval, validated with RAGAS faithfulness scoring."
+
+Project 2: Multimodal Chatbot
+
+Core idea: upload an image (chart, screenshot, document, photo) + ask questions about it in a conversational thread, with memory across turns.
+
+Build order:
+
+Vision-language backbone — Don't train from scratch. Use a pretrained VLM: LLaVA (open, self-hostable), Qwen2-VL, or GPT-4V/Claude API if you want less infra pain for v1.
+Multi-turn handling — This is the engineering part that separates it from a demo: manage conversation history + image context across turns (e.g. "zoom into the top-right corner" as a follow-up question needs the model to still know the original image).
+Add a second modality task — e.g. document/chart understanding: user uploads a graph, asks "what's the trend from 2020-2023" — mixes OCR-ish reasoning with your CV background.
+Guardrails — handle bad uploads (corrupted images, non-relevant content), rate limiting, and fallback when the model can't answer confidently. Interviewers ask about this constantly.
+Deploy — Streamlit is fine here since interactivity matters more than production polish; you already have deployment reps from the melanoma project.
+
+Resume bullet: "Built multimodal conversational assistant supporting multi-turn image+text reasoning using [LLaVA/Qwen2-VL]; implemented context management across turns and fallback handling for low-confidence responses."

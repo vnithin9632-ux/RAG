@@ -1,0 +1,52 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv312/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# ChromaDB - local vector database
+chroma_db/
+chroma_data/
+.chroma/
+
+# Model cache
+.cache/
+models/
+*.pt
+*.pth
+*.onnx
+
+# Temporary files
+tmp/
+temp/
